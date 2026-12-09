@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ma To-Do List</title>
+    <link rel="stylesheet" href="style.css">
+    
+</head>
+<body>
+    <!-- ========================================== -->
+    <!-- HTML (Identique à avant)                   -->
+    <!-- ========================================== -->
+    <header class="header">
+        <div class="header-content">
+            <div>
+                <p class="eyebrow">MON ESPACE D'ORGANISATION</p>
+                <h1>🌿 Ma To-Do List</h1>
+                <p class="subtitle">Une journée organisée, un esprit plus léger.</p>
+            </div>
+            <div class="clock-card">
+                <span class="clock-icon">🕒</span>
+                <div>
+                    <p class="small-label">DATE ET HEURE</p>
+                    <p id="horloge" class="clock">--:--:--</p>
+                    <p id="dateAujourdhui" class="clock-date">Chargement...</p>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="page">
+        <section class="panel add-panel">
+            <div class="section-heading">
+                <span class="heading-icon">✍️</span>
+                <div>
+                    <h2>Ajouter une tâche</h2>
+                    <p>Note ce que tu souhaites accomplir.</p>
+                </div>
+            </div>
+
+            <form id="formTache">
+                <div class="form-grid">
+                    <div class="field task-field">
+                        <label for="tacheInput">Nom de la tâche</label>
+                        <input type="text" id="tacheInput" placeholder="Ex. Réviser le JavaScript" required>
+                    </div>
+                    <div class="field">
+                        <label for="dateTache">📅 Date</label>
+                        <input type="date" id="dateTache">
+                    </div>
+                    <div class="field">
+                        <label for="heureTache">⏰ Heure</label>
+                        <input type="time" id="heureTache">
+                    </div>
+                </div>
+                <div class="form-bottom">
+                    <p id="message" class="message" aria-live="polite"></p>
+                    <button type="submit" class="button primary-button">＋ Ajouter la tâche</button>
+                </div>
+            </form>
+        </section>
+
+        <div class="content-grid">
+            <section class="panel calendar-panel">
+                <div class="section-heading">
+                    <span class="heading-icon">🗓️</span>
+                    <div>
+                        <h2>Calendrier</h2>
+                        <p>Clique sur une date pour voir ses tâches.</p>
+                    </div>
+                </div>
+
+                <div class="calendar-top">
+                    <button type="button" id="moisPrecedent" class="icon-button" aria-label="Mois précédent">‹</button>
+                    <h3 id="moisAnnee">Mois année</h3>
+                    <button type="button" id="moisSuivant" class="icon-button" aria-label="Mois suivant">›</button>
+                </div>
+
+                <div class="calendar-grid calendar-weekdays">
+                    <span>Lun</span><span>Mar</span><span>Mer</span><span>Jeu</span>
+                    <span>Ven</span><span>Sam</span><span>Dim</span>
+                </div>
+                <div id="joursCalendrier" class="calendar-grid calendar-days"></div>
+                <button type="button" id="btnToutesDates" class="text-button">Afficher toutes les tâches</button>
+                <p id="dateSelectionnee" class="selected-date">Toutes les dates</p>
+            </section>
+
+            <section class="panel tasks-panel">
+                <div class="section-heading">
+                    <span class="heading-icon">📋</span>
+                    <div>
+                        <h2>Mes tâches</h2>
+                        <p>Avance à ton rythme, une tâche à la fois.</p>
+                    </div>
+                </div>
+
+                <div class="filters">
+                    <button type="button" id="btnTous" class="filter-button active">Toutes</button>
+                    <button type="button" id="btnActives" class="filter-button">À faire</button>
+                    <button type="button" id="btnTerminees" class="filter-button">Terminées</button>
+                </div>
+
+                <ul id="listeTaches" class="task-list"></ul>
+                <p id="messageVide" class="empty-message">🌱 Aucune tâche pour le moment.</p>
+
+                <div id="stats" class="stats">0 tâche · 0 à faire · 0 terminée</div>
+            </section>
+        </div>
+
+        <section class="panel pomodoro-panel">
+            <div class="section-heading">
+                <span class="heading-icon">🍅</span>
+                <div>
+                    <h2>Minuteur Pomodoro</h2>
+                    <p>25 minutes de concentration, puis 5 minutes de pause.</p>
+                </div>
+            </div>
+
+            <div class="pomodoro-content">
+                <div class="timer-circle">
+                    <p id="modeMinuteur" class="timer-mode">TEMPS DE TRAVAIL</p>
+                    <p id="affichageMinuteur" class="timer-display">25:00</p>
+                    <p class="timer-hint">Concentre-toi sur une seule tâche.</p>
+                </div>
+                <div class="timer-actions">
+                    <button type="button" id="btnDemarrer" class="button primary-button">▶ Démarrer</button>
+                    <button type="button" id="btnPause" class="button secondary-button">Ⅱ Pause</button>
+                    <button type="button" id="btnReinitialiser" class="button light-button">↻ Réinitialiser</button>
+                    <p id="messageMinuteur" class="timer-message" aria-live="polite">Prêt à commencer ?</p>
+                </div>
+            </div>
+        </section>
+
+        <footer class="footer">Fait avec 🌱 pour mieux organiser tes journées.</footer>
+    </main>
+    <script src="script.js" defer></script>
+
+</body>
+</html>
